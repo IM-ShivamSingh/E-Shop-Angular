@@ -1,0 +1,31 @@
+
+
+<div class="border border-gray-300 rounded-lg p-4 shadow-md relative ">
+    <div class="h-32 w-full">
+        <img [src]="product.image" alt="{{product.title}}" class="w-full h-32 object-contain mb-4" />
+    </div>
+    <div class="flex text-center justify-center font-bold mb-2">
+        <h2>{{product.title}}</h2>
+    </div>
+
+    <p class="mb-2">{{product.price | currency:'INR'}}</p>
+    <div class="text-sm text-gray-600" [class.line-clamp-3]="!isExpanded">
+        <p>{{product.description}}</p>
+    </div>
+    <button (click)="toggleDescription()">{{isExpanded ? 'Show Less' : 'Show More'}}</button>
+
+    <div class="w-full flex justify-center mt-4">
+        <app-primary-button [label]="'Add to Cart'" (btnClick)="cartService.addToCart(product)"></app-primary-button>
+    </div>
+
+    <div class="absolute bottom-1 right-1">
+        <span class="text-xs font-semibold " [ngClass]="product.stock > 0 ? 'text-green-500' : 'text-red-500'">
+            @if(product.stock !== 0 && product.stock){
+                {{product.stock}} left
+            }@else {
+                Out of Stock
+            }
+        </span>
+    </div>
+
+</div>

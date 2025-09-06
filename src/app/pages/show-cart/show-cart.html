@@ -1,0 +1,17 @@
+@for(cartItem of cartItems();track cartItem.id;let id=$index){
+<div class="border border-gray-400 rounded p-3 m-3 flex items-center gap-4 justify-between">
+    <div class="flex items-center gap-4">
+        <img [src]="cartItem.image" alt="{{cartItem.title}}" class="h-[100px] w-[100px] object-cover">
+        <div class="font-bold text-lg">{{cartItem.title}}</div>
+    </div>
+    
+    <div class="text-green-500 ml-8">{{cartItem.price | currency:'INR'}}
+    </div>
+    <div >
+        <button class="bg-red-500 text-white p-2 rounded " (click)="cartService.removeFromCart(id)">Remove</button>
+    </div>
+</div>
+}@empty {
+
+<div class="text-center text-gray-500 mt-10 text-lg flex justify-center items-center">Your cart is empty.</div>
+}

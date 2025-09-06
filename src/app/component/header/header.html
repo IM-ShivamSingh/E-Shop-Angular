@@ -1,0 +1,6 @@
+<div class="flex justify-between items-center bg-violet-200 text-2xl text-center p-4 ">
+  <a class="font-bold " routerLink="/">E-Store</a>
+  <app-primary-button [label]="cartService.cart().length > 0?'Cart (' + cartService.cart().length + ')' : 'Cart'"
+    routerLink="/cart"
+    ></app-primary-button>
+</div>
